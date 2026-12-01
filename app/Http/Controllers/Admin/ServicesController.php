@@ -53,7 +53,7 @@ class ServicesController extends Controller
 
             if ($service->quote == false) {
                 $this->sendNotification(
-                    sprintf("<b>✅ New service order:</b> <u>%s</u>\n\r
+                    sprintf("<b>✅ New service order:</b> <u>%s</u>\r
                              <b>Client:</b> <u>%s</u>\r
                              <b>Car model:</b> <u>%s</u>\r
                              <b>Fault:</b> <u>%s</u>\r
