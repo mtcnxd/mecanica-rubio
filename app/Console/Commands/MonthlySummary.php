@@ -38,14 +38,21 @@ class MonthlySummary extends Command
             ->where('date', now()->subDay()->endOfMonth())
             ->get();
 
-        if ($startOfmonth && $endOfmonth){
-            $totalStart = $startOfmonth->sum('amount');
-            $totalEnd = $endOfmonth->sum('amount');
-
-            $diff = Number::currency($totalEnd - $totalStart);
-            $message = sprintf("Last month you saved: <b>%s MXN</b>", $diff);
-
-            $this->sendNotification($message, "HTML");
+        if (!$startOfmonth && !$endOfmonth) {
+            return;
         }
+
+        $totalStart = $startOfmonth->sum('amount');
+        $totalEnd   = $endOfmonth->sum('amount');
+        $difference = Number::currency($totalStart - $totalEnd);
+
+        $this->sendNotification(
+            sprintf(
+                "Amount start of month: {$totalStart}\n".
+                "Amount end of month: {$totalEnd}\n".
+                "Amount saved last month: <b>{$difference} MXN</b>"
+            ),
+            "HTML"
+        );
     }
 }

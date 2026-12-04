@@ -38,10 +38,17 @@ return [
         'redirect'      => env('GOOGLE_CLIENT_REDIRECT'),
     ],
 
-    // Telegram notifications
+    // Telegram admin notifications
     'telegram' => [
         'api_key' => env('TELEGRAM_API'),
         'chat_id' => env('TELEGRAM_CHAT_ID'),
+    ],
+
+    // Whatsapp customer messaging
+    'whatsapp' => [
+        'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
+        'phone_number_id' => env('AWS_WHATSAPP_PHONE_NUMBER_ID'),
+        'api_version' => env('AWS_WHATSAPP_API_VERSION', 'v20.0'),
     ],
 
     // Connect Bitso wallet

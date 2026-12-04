@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.1",
+        "aws/aws-sdk-php": "^3.412",
         "barryvdh/laravel-dompdf": "^3.0",
         "blade-ui-kit/blade-icons": "^1.8",
         "brunocfalcao/blade-feather-icons": "^3.0",
