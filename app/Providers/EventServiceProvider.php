@@ -10,7 +10,8 @@ use App\Events\PayrollCompletedEvent;
 use App\Events\ServiceCompletedEvent;
 use App\Events\SuccessLoginEvent;
 use App\Listeners\PayrollCompletedListener;
-use App\Listeners\ServiceCompletedListener;
+use App\Listeners\ServiceCompletedNotificationByWhatsapp;
+use App\Listeners\ServiceCompletedNotificationByTelegram;
 use App\Listeners\SuccessLoginListener;
 
 class EventServiceProvider extends ServiceProvider
@@ -34,7 +35,8 @@ class EventServiceProvider extends ServiceProvider
         ],
 
         ServiceCompletedEvent::class => [
-            ServiceCompletedListener::class,
+            ServiceCompletedNotificationByWhatsapp::class,
+            ServiceCompletedNotificationByTelegram::class,
         ],
     ];
 

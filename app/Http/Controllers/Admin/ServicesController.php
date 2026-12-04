@@ -23,7 +23,7 @@ class ServicesController extends Controller
 
     public function __construct(
         private OrderService $orderService,
-        private ClientService $clientService
+        private ClientService $clientService,
     ){ }
 
     public function index()
@@ -53,7 +53,7 @@ class ServicesController extends Controller
 
             if ($service->quote == false) {
                 $this->sendNotification(
-                    sprintf("<b>✅ New service order:</b> <u>%s</u>\r
+                    sprintf("<b>✅ New service order:</b> <u>%s</u>\n\r
                              <b>Client:</b> <u>%s</u>\r
                              <b>Car model:</b> <u>%s</u>\r
                              <b>Fault:</b> <u>%s</u>\r
@@ -84,14 +84,17 @@ class ServicesController extends Controller
         return view('admin.services.show', compact('service'));
     }
 
+    /*
     public function update(ServiceUpdateRequest $request, string $id)
     {
         try {
             $service = $this->orderService->updateOrderService($request->validated(), $id);
 
+            $this->sendNotification("Prueba de mensaje");
+
             if ($service->status == 'Entregado'){
                 $this->sendNotification(
-                    sprintf("<b>Service completed:</b> #%s\r
+                    sprintf("<b>✅ Service completed:</b> #%s\r
                             <b>Car:</b> %s\r
                             <b>Client:</b> %s\r
                             <b>Fault:</b> %s\r
@@ -108,7 +111,7 @@ class ServicesController extends Controller
 
             if ($service->status == 'Cancelado'){
                 $this->sendNotification(
-                    sprintf("<b>⚠ Service cancelled:</b> #%s\r
+                    sprintf("<b>Service cancelled:</b> #%s\r
                             <b>Car:</b> %s\r
                             <b>Client:</b> %s\r
                             <b>Fault:</b> %s\r
@@ -132,4 +135,5 @@ class ServicesController extends Controller
             ]);
         }
     }
+    */
 }
