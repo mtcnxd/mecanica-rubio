@@ -71,7 +71,7 @@ class OrderService
         ]);
     }
 
-    public function markAsCompleted(string $id)
+    public function markAsCompleted(string $id): bool
     {
         $service = Service::find($id);
         
@@ -82,14 +82,7 @@ class OrderService
         
         ServiceCompletedEvent::dispatch($service);
 
-        $this->sendNotification(
-            sprintf("<b>Service completed:</b> <u>%s</u>\n<b>Car:</b> <u>%s</u>\n<b>Client:</b> <u>%s</u>\n<b>Fault:</b> %s", 
-                $service->id,
-                $service->car->fullName,
-                $service->client->name,
-                $service->fault
-        ), 'HTML'
-        );
+        return true;
     }
 
     public function createOrderItem(array $request): ?ServiceItems

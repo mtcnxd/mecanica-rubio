@@ -5,6 +5,7 @@ namespace App\Listeners;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use App\Services\WhatsAppService;
+use Illuminate\Support\Facades\Log;
 
 class ServiceCompletedNotificationByWhatsapp
 {
@@ -32,8 +33,8 @@ class ServiceCompletedNotificationByWhatsapp
 
         try {
             $phoneNumbers = [
-                '+529991210261',
-                '+529994484463',
+                '+529991210261', // Marcos Tzuc Cen
+                '+529994484463', // Javier Rubio Magaña
             ];
 
             foreach ($phoneNumbers as $phoneNumber) {
