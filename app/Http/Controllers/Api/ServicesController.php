@@ -20,6 +20,7 @@ class ServicesController extends Controller
     {
         try {
             $id = $request->input('id');
+            
             $this->orderService->markAsCompleted($id);
 
             return response()->json([

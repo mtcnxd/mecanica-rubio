@@ -84,13 +84,14 @@ class ServicesController extends Controller
         return view('admin.services.show', compact('service'));
     }
 
-    /*
     public function update(ServiceUpdateRequest $request, string $id)
     {
+        /**
+         * This method is not for status "Entregado"
+         */
+
         try {
             $service = $this->orderService->updateOrderService($request->validated(), $id);
-
-            $this->sendNotification("Prueba de mensaje");
 
             if ($service->status == 'Entregado'){
                 $this->sendNotification(
@@ -135,5 +136,4 @@ class ServicesController extends Controller
             ]);
         }
     }
-    */
 }

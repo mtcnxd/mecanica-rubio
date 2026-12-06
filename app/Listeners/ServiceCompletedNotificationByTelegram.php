@@ -33,9 +33,14 @@ class ServiceCompletedNotificationByTelegram
         try {
             $this->sendNotification('Service completed notification sent: ' . $phoneNumber, 'HTML');
 
-            /**
-             * TODO: Send message to whatsapp phone number not implemented yet
-             */
+            $this->sendNotification(
+                sprintf("<b>Service completed:</b> <u>%s</u>\n<b>Car:</b> <u>%s</u>\n<b>Client:</b> <u>%s</u>\n<b>Fault:</b> %s", 
+                    $event->service->id,
+                    $event->service->car->fullName,
+                    $event->service->client->name,
+                    $event->service->fault
+                ), 'HTML'
+            );
 
         } catch (\Exception $e){
             Log::info("SERVICE COMPLETED LISTENER ERROR | MESSAGE: {$e->getMessage()}");
